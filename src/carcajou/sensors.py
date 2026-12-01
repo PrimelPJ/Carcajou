@@ -217,7 +217,10 @@ TACTICAL = ImuSpec(
     b0_a=0.5e-3 * 9.81,
 )
 
-IMU_GRADES = {s.name: s for s in (CONSUMER_MEMS, AUTOMOTIVE_MEMS, INDUSTRIAL_MEMS, MARINE_MEMS, AVIATION_MEMS, TACTICAL)}
+IMU_GRADES = {
+    s.name: s
+    for s in (CONSUMER_MEMS, AUTOMOTIVE_MEMS, INDUSTRIAL_MEMS, MARINE_MEMS, AVIATION_MEMS, TACTICAL)
+}
 
 
 @dataclass(frozen=True)
@@ -304,7 +307,8 @@ DEGRADED = GnssSpec("degraded", 20.0, 35.0, 1.5, rate_hz=5.0)
 SUBURBAN = GnssSpec("suburban", 3.0, 5.0, 0.18)
 
 GNSS_GRADES = {
-    s.name: s for s in (SPP, RTK, SBAS, SUBURBAN, URBAN, SPP_GM, URBAN_GM, PPP, NAVIGATION, DEGRADED)
+    s.name: s
+    for s in (SPP, RTK, SBAS, SUBURBAN, URBAN, SPP_GM, URBAN_GM, PPP, NAVIGATION, DEGRADED)
 }
 
 
