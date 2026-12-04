@@ -155,16 +155,20 @@ def summarize(
         )
         for r in results
     )
+    # Windows shorter than 1 m have NaN drift; if all of them do, report NaN
+    # instead of failing on an empty array.
+    nan = float("nan")
+    has_drift = len(drift) > 0
     return {
         "n_windows": float(len(results)),
-        "drift_pct_median": float(np.median(drift)),
-        "drift_pct_p95": float(np.percentile(drift, 95)),
-        "drift_pct_max": float(np.max(drift)),
+        "drift_pct_median": float(np.median(drift)) if has_drift else nan,
+        "drift_pct_p95": float(np.percentile(drift, 95)) if has_drift else nan,
+        "drift_pct_max": float(np.max(drift)) if has_drift else nan,
         "err_m_median": float(np.median(err)),
         "err_m_p95": float(np.percentile(err, 95)),
         "err_m_max": float(np.max(err)),
         "err_m_mean": float(np.mean(err)),
-        "drift_pct_mean": float(np.mean(drift)) if len(drift) else float("nan"),
+        "drift_pct_mean": float(np.mean(drift)) if has_drift else nan,
         "heading_err_deg_p95": float(np.percentile(np.abs(hdg), 95)),
         "vertical_err_m_p95": float(np.percentile(np.abs(v_err), 95)),
         "budget_pass_rate": float(n_pass / len(results)),

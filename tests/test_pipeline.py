@@ -119,6 +119,17 @@ def test_summarize_shape_and_nan_handling():
     assert summarize([]) == {}
 
 
+def test_summarize_when_every_window_is_stationary():
+    """Regression: all-NaN drift used to crash with an empty-array error."""
+    res = [OutageResult(0.0, 30.0, 0.5, 3.0, 2.0, 1.0, 2.5, 0.4)]
+    s = summarize(res)
+    assert s["n_windows"] == 1
+    for key in ("drift_pct_median", "drift_pct_p95", "drift_pct_max", "drift_pct_mean"):
+        assert np.isnan(s[key])
+    assert s["err_m_max"] == 2.0
+    assert s["budget_pass_rate"] == 1.0  # NaN drift is skipped, heading is within budget
+
+
 def test_short_trajectory_raises_actionable_error(scenario):
     """Regression: CI once asked for a 120 s outage on a 224 s trajectory and
     got a bare 'too short' message. The error must say what to change."""
