@@ -91,6 +91,13 @@ class OutageResult:
         bool
             True if all specified budgets are met.
         """
+        # A NaN error means the filter diverged or the window could not be
+        # scored. Every comparison below is False for NaN, so without this
+        # guard such a window would pass.
+        if not np.isfinite(self.final_error_horizontal) or not np.isfinite(
+            self.heading_error_deg
+        ):
+            return False
         dp = self.drift_pct
         if np.isfinite(dp) and dp > drift_pct:
             return False

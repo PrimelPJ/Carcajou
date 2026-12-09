@@ -784,6 +784,24 @@ def test_meets_budget_max_error_cap():
     assert r.meets_budget(max_error_m=10.0)
 
 
+def test_meets_budget_fails_on_nan_errors():
+    """A window with NaN errors must not count as meeting the budget."""
+    from carcajou.benchmark.metrics import OutageResult
+    nan = float("nan")
+    ok = dict(
+        t_start=0.0, duration=60.0, distance=1000.0,
+        final_error_3d=5.0, final_error_horizontal=3.0,
+        final_error_vertical=4.0, max_error_horizontal=5.0,
+        heading_error_deg=0.5,
+    )
+    assert OutageResult(**ok).meets_budget()
+    assert not OutageResult(**{**ok, "final_error_horizontal": nan}).meets_budget()
+    assert not OutageResult(**{**ok, "heading_error_deg": nan}).meets_budget()
+    assert not OutageResult(**{**ok, "final_error_horizontal": nan}).meets_budget(
+        max_error_m=10.0
+    )
+
+
 def test_summarize_budget_pass_rate():
     """summarize should include budget_pass_rate and vertical_err_m_p95."""
     from carcajou.benchmark.metrics import OutageResult, summarize
